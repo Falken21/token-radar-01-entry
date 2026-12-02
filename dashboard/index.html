@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — pre-token protocols, ranked by implied launch value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="dot"></span>TOKEN RADAR</div>
+  <p class="tag">Which pre-token protocol is worth farming next — and what to do about it.</p>
+  <p class="meta" id="meta">Loading snapshot…</p>
+</header>
+
+<section class="take" id="take" aria-label="Radar take"></section>
+
+<section class="method" aria-label="Methodology">
+  <h2>How the ranking works</h2>
+  <p class="formula">implied value = TVL × category multiple × growth factor × maturity factor</p>
+  <p>The <b>category multiple</b> is the median market-cap / TVL ratio of the protocols in that
+  category that already record a token, shrunk toward the global median so thin categories stay
+  honest; each comparable's ratio is capped at 3× first, so one thin outlier cannot set a category
+  on its own. The <b>growth factor</b> follows the 7-day TVL change (clamped 0.70–1.60). The
+  <b>maturity factor</b> follows how long the protocol has run with no token recorded: 0.85 at
+  listing, full credit after two years. The combined multiplier is clamped to 0.03–2.50. Every
+  figure below is computed live from the snapshot — no name and no value is hardcoded.</p>
+  <p class="note">“Records no token” means DefiLlama records neither a CoinGecko id nor a ticker for
+  the protocol. That is a record, not proof — a protocol on this board may still have a token its
+  record does not carry. Implied values are this radar's own claim, never a prediction of whether
+  or when a token is issued.</p>
+  <div class="mults" id="mults"></div>
+</section>
+
+<section class="controls" aria-label="Board controls">
+  <input id="q" type="search" placeholder="Search name or slug…" aria-label="Search">
+  <select id="cat" aria-label="Category filter"></select>
+  <label class="watch"><input id="watch" type="checkbox"> Watchlist only</label>
+  <select id="sort" aria-label="Sort order">
+    <option value="rank:asc">Sort: rank (implied value)</option>
+    <option value="tvl_usd:desc">Sort: TVL, high to low</option>
+    <option value="change_7d:desc">Sort: 7-day change, high to low</option>
+    <option value="change_7d:asc">Sort: 7-day change, low to high</option>
+    <option value="multiple:desc">Sort: category multiple</option>
+    <option value="name:asc">Sort: name A–Z</option>
+  </select>
+  <span class="count" id="count"></span>
+</section>
+
+<main>
+  <table id="board" aria-label="Ranked board">
+    <thead><tr>
+      <th data-k="rank">#</th><th data-k="name">Protocol</th><th data-k="category">Category</th>
+      <th data-k="tvl_usd">TVL</th><th data-k="change_7d">7d</th>
+      <th data-k="implied_value_usd">Implied launch value</th>
+      <th data-k="multiple">M</th><th data-k="growth_factor">G</th><th data-k="maturity_factor">A</th>
+    </tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <section class="detail" id="detail" aria-label="Protocol detail"></section>
+</main>
+
+<footer>
+  <p>Token Radar · data: DefiLlama protocol snapshot, fetched 2026-11-14 · values are the radar's
+  own model, not investment advice. Farm steps are a starting plan — check each protocol's own
+  pages before depositing anything.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
